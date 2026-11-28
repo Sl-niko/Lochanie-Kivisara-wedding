@@ -26,7 +26,7 @@ Once you know your link, open `index.html` and change
 
     <meta property="og:image" content="assets/preview.jpg" />
 
-to the full address, for example
+to the full address, for example update
 
     <meta property="og:image" content="https://YOUR-USERNAME.github.io/wedding/assets/preview.jpg" />
 
