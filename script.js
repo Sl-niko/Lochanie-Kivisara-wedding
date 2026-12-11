@@ -28,11 +28,13 @@
   var weekday = fmt({ weekday: "long" });
   var longDate = fmt({ day: "numeric", month: "long", year: "numeric" });
   var parts = C.date.split("-");
-  var timeLabel = (function (t) {
+  var clock = function (t) {
     if (!t) return "";
     var hm = t.split(":"), h = +hm[0], m = hm[1];
     return ((h % 12) || 12) + ":" + m + (h < 12 ? " AM" : " PM");
-  })(C.time);
+  };
+  // shown in the scratch heart: "8:30 AM – 4:00 PM" when an end time is set
+  var timeLabel = clock(C.time) + (C.endTime && C.showEndTime !== false ? " – " + clock(C.endTime) : "");
 
   var brideName = (C.bride && C.bride.name) || "";
   var groomName = (C.groom && C.groom.name) || "";

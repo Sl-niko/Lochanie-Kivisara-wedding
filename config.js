@@ -26,8 +26,8 @@ window.INVITE = {
 
   /* ---------- Wedding date & time (24h, local Sri Lanka time) ---------- */
   date: "2027-02-18",
-  time: "09:30",
-  endTime: "16:00",         // used for the calendar entry
+  time: "08:30",
+  endTime: "16:00",         // shown in the heart ("8:30 AM – 4:00 PM") and used for the calendar entry
   timezone: "+05:30",
 
   /* ---------- Opening screen & hero ---------- */
