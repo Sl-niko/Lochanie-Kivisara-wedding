@@ -138,6 +138,7 @@
       document.body.classList.remove("locked");
       startHero();
       heartShower();
+      autoScrollSoon();
       setTimeout(function () { gate.classList.add("is-gone"); }, reduceMotion ? 450 : 700);
     };
     delay ? timers.push(setTimeout(go, delay)) : go();
@@ -169,6 +170,50 @@
   gate.addEventListener("click", openGate);
   gate.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGate(); } });
   if (params.has("skip")) { gateState = "opening"; leave(); }
+
+  /* ---------- gentle auto-scroll after the invitation opens ----------
+     Starts once the page has fully loaded, pauses while the guest touches or scrolls,
+     carries on a few seconds after they stop, and ends at the bottom. */
+  var asOn = false, asActive = false, asRaf = null, asResume = null, asDone = false;
+  function asMax() { return document.documentElement.scrollHeight - ((window.visualViewport && window.visualViewport.height) || window.innerHeight); }
+  function asBusy() { var cb = document.querySelector(".call-box"); return cb && !cb.hidden; }   // number popup open
+  function startAutoScroll() {
+    if (asActive || asDone || reduceMotion) return;
+    clearTimeout(asResume);
+    asActive = true;
+    var t0 = null, last = null, acc = 0;
+    asRaf = requestAnimationFrame(function step(now) {
+      if (!asActive) return;
+      if (asBusy()) { asActive = false; scheduleResume(2500); return; }
+      var top = window.pageYOffset;
+      if (top >= asMax() - 2) { asActive = false; asDone = true; return; }
+      if (t0 === null) t0 = last = now;
+      // measured in real time, so it is the same speed on 60 Hz and 120 Hz phones:
+      // eases in over ~1.5 s, then about 42 px a second
+      var dt = Math.min(now - last, 100) / 1000, ease = Math.min((now - t0) / 1500, 1);
+      last = now;
+      acc += 42 * ease * dt;
+      if (acc >= 1) { var px = Math.floor(acc); window.scrollTo({ top: top + px, behavior: "instant" }); acc -= px; }
+      asRaf = requestAnimationFrame(step);
+    });
+  }
+  function pauseAutoScroll() { asActive = false; cancelAnimationFrame(asRaf); clearTimeout(asResume); }
+  function scheduleResume(ms) {
+    clearTimeout(asResume);
+    if (asDone) return;
+    asResume = setTimeout(function () { if (window.pageYOffset < asMax() - 2) startAutoScroll(); else asDone = true; }, ms);
+  }
+  function autoScrollSoon() {
+    if (reduceMotion || params.has("skip")) return;
+    var go = function () { if (asOn) return; asOn = true; scheduleResume(2600); };   // let the hero animate in first
+    if (document.readyState === "complete") go();
+    else { window.addEventListener("load", go, { once: true }); setTimeout(go, 6000); }  // don't wait forever on a slow connection
+  }
+  ["wheel", "mousedown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (asOn && !asDone) { pauseAutoScroll(); scheduleResume(3000); } }, { passive: true });
+  });
+  window.addEventListener("touchstart", function () { if (asOn && !asDone) pauseAutoScroll(); }, { passive: true });
+  window.addEventListener("touchend", function () { if (asOn && !asDone) scheduleResume(2000); }, { passive: true });
 
   /* ---------- hearts ---------- */
   var HEART = '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C22 70 2 52 2 30C2 14 14 3 29 3C39 3 46 9 50 17C54 9 61 3 71 3C86 3 98 14 98 30C98 52 78 70 50 88Z"/></svg>';
