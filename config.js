@@ -69,12 +69,12 @@ window.INVITE = {
   /* ---------- Gallery (put photos in /assets and list them here; [] hides it) ---------- */
   gallery: [
     "assets/photos/photo-1.webp",
-    "assets/photos/photo-2.webp",
-    "assets/photos/photo-3.webp",
+    "assets/photos/photo-8.webp",
+    "assets/photos/photo-7.webp",
     "assets/photos/photo-4.webp",
     "assets/photos/photo-5.webp",
-    "assets/photos/photo-7.webp",
-    "assets/photos/photo-8.webp",
+    "assets/photos/photo-2.webp",
+    "assets/photos/photo-3.webp",
   ],
 
   /* ---------- Venue ---------- */
