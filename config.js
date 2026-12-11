@@ -20,7 +20,7 @@ window.INVITE = {
   groom: {
     name: "Kivisara",
     parentsLabel: "Son of",
-    parents: "Mr. & Mrs. Kannangara",
+    parents: "Mr. Leelarathne Kannangara\n& Mrs. Jayawathi Kannangara",
     phone: "+94 71 184 4846",
   },
 
