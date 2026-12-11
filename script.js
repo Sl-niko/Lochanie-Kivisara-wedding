@@ -49,8 +49,45 @@
   $(".book-initials").innerHTML = esc(brideName.charAt(0).toUpperCase()) + "<em>&amp;</em>" + esc(groomName.charAt(0).toUpperCase());
 
   var tel = function (p) { return "tel:" + String(p || "").replace(/[^\d+]/g, ""); };
-  if (C.bride && C.bride.phone) $("#callBride").href = tel(C.bride.phone); else $("#callBride").hidden = true;
-  if (C.groom && C.groom.phone) $("#callGroom").href = tel(C.groom.phone); else $("#callGroom").hidden = true;
+  /* call buttons open a small box with the number, a Call button, WhatsApp and Copy */
+  var callBox = document.createElement("div");
+  callBox.className = "call-box"; callBox.hidden = true;
+  callBox.innerHTML =
+    '<div class="call-card" role="dialog" aria-modal="true" aria-labelledby="callWho">' +
+      '<button type="button" class="call-x" aria-label="Close">&times;</button>' +
+      '<p class="call-role"></p><h3 id="callWho" class="call-who"></h3>' +
+      '<a class="call-num"></a>' +
+      '<div class="call-acts">' +
+        '<a class="call-act call-dial">Call</a>' +
+        '<a class="call-act call-wa" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<button type="button" class="call-act call-copy">Copy</button>' +
+      "</div></div>";
+  document.body.appendChild(callBox);
+  var closeCall = function () { callBox.classList.remove("show"); setTimeout(function () { callBox.hidden = true; }, 250); };
+  callBox.addEventListener("click", function (e) { if (e.target === callBox || e.target.closest(".call-x")) closeCall(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !callBox.hidden) closeCall(); });
+  $(".call-copy", callBox).addEventListener("click", function () {
+    var b = this, num = $(".call-num", callBox).textContent;
+    var ok = function () { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(ok, function () {});
+    else { var t = document.createElement("textarea"); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) {} t.remove(); }
+  });
+  [["#callBride", C.bride, "Bride"], ["#callGroom", C.groom, "Groom"]].forEach(function (c) {
+    var btn = $(c[0]), who = c[1];
+    if (!who || !who.phone) { btn.hidden = true; return; }
+    btn.href = tel(who.phone);                       // still works if scripts are blocked
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var digits = String(who.phone).replace(/\D/g, "");
+      $(".call-role", callBox).textContent = "Call the " + c[2];
+      $(".call-who", callBox).textContent = who.name || c[2];
+      $(".call-num", callBox).textContent = who.phone;
+      $(".call-num", callBox).href = $(".call-dial", callBox).href = tel(who.phone);
+      $(".call-wa", callBox).href = "https://wa.me/" + digits;
+      callBox.hidden = false;
+      requestAnimationFrame(function () { callBox.classList.add("show"); $(".call-x", callBox).focus(); });
+    });
+  });
 
   /* ---------- greeting ---------- */
   $("#gateHint").textContent = C.openHint || "Tap the seal to open";
