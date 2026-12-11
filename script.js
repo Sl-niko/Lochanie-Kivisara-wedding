@@ -336,6 +336,7 @@
 
     var book = $("#book"), boxEl = $("#bookBox"), cover = $("#bookCover"), nav = $("#bookNav");
     var opened = false, ready = false, idx = 0, turning = false, downX = null, last = pages.length - 1;
+    var hintHTML = nav.innerHTML;          // "Tap the book to open", shown again when the book is closed
 
     function pageEl(i, cls) {
       var d = document.createElement("div");
@@ -359,7 +360,7 @@
     function syncList() { $$("button", list).forEach(function (b, i) { b.classList.toggle("on", opened && i === idx); }); }
     function renderNav() {
       syncList();
-      nav.innerHTML = '<button type="button" class="round-btn" data-dir="prev" aria-label="Previous page"' + (idx <= 0 ? " disabled" : "") +
+      nav.innerHTML = '<button type="button" class="round-btn" data-dir="prev" aria-label="' + (idx <= 0 ? "Back to the cover" : "Previous page") + '"' +
         '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>' +
         '<span class="dots">' + pages.map(function (_, i) { return '<span class="' + (i === idx ? "on" : "") + '"></span>'; }).join("") + "</span>" +
         '<button type="button" class="round-btn" data-dir="next" aria-label="Next page"' + (idx >= last ? " disabled" : "") +
@@ -373,7 +374,7 @@
     function turn(dir) {
       if (!ready || turning) return;
       if (dir === "next" && idx >= last) return;
-      if (dir === "prev" && idx <= 0) return;
+      if (dir === "prev" && idx <= 0) return closeBook();   // back from the first page closes the book
       var target = dir === "next" ? idx + 1 : idx - 1;
       if (reduceMotion) { idx = target; showStatic(); renderNav(); return; }
       turning = true;
@@ -395,7 +396,20 @@
       opened = true;
       book.classList.add("open");
       showStatic(); syncList();
-      setTimeout(function () { ready = true; cover.remove(); renderNav(); }, reduceMotion ? 0 : 1250);
+      setTimeout(function () { ready = true; cover.style.visibility = "hidden"; renderNav(); }, reduceMotion ? 0 : 1250);
+    }
+    function closeBook() {
+      if (!opened || !ready) return;
+      ready = false;
+      cover.style.visibility = "";
+      book.classList.remove("open");
+      book.classList.add("closing");
+      nav.innerHTML = hintHTML;
+      setTimeout(function () {
+        book.classList.remove("closing");
+        $$(".book-page", boxEl).forEach(function (p) { p.remove(); });
+        opened = false; idx = 0; syncList();
+      }, reduceMotion ? 0 : 1150);
     }
     cover.addEventListener("click", openBook);
     cover.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBook(); } });
