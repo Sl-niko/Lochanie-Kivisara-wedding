@@ -104,5 +104,5 @@ window.INVITE = {
 
   /* ---------- Background music (optional) ----------
      Put an mp3 in /assets, e.g. "assets/music.mp3". Leave "" for none. */
-  music: "",
+  music: "assets/music.mp3",
 };

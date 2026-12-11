@@ -107,7 +107,12 @@
     if (gateState !== "closed") return;
     gateState = "opening";
     gate.classList.remove("is-closed");
-    if (C.music) audio.play().catch(function () {});
+    if (C.music) {                      // music starts silent and fades in to 75% as the seal breaks
+      audio.volume = 0;
+      audio.play().then(function () {
+        var v = 0, fade = setInterval(function () { v = Math.min(v + .05, .75); audio.volume = v; if (v >= .75) clearInterval(fade); }, 120);
+      }).catch(function () {});
+    }
     if (reduceMotion) return leave();
     if (envelopeView.matches) {           // desktop: CSS envelope instead of the video
       gate.classList.add("is-opening");
