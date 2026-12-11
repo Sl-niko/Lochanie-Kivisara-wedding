@@ -192,7 +192,7 @@
       // eases in over ~1.5 s, then about 42 px a second
       var dt = Math.min(now - last, 100) / 1000, ease = Math.min((now - t0) / 1500, 1);
       last = now;
-      acc += 42 * ease * dt;
+      acc += 26 * ease * dt;
       if (acc >= 1) { var px = Math.floor(acc); window.scrollTo({ top: top + px, behavior: "instant" }); acc -= px; }
       asRaf = requestAnimationFrame(step);
     });
