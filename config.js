@@ -51,9 +51,10 @@ window.INVITE = {
     ],
   },
 
-  /* ---------- Events (icon: "church" | "rings" | "dinner" | "poruwa" | "music" | "car") ---------- */
+  /* ---------- Events (icon: "church" | "rings" | "dinner" | "poruwa" | "music" | "car" | "pen") ---------- */
   events: [
     { title: "Poruwa Ceremony", time: "9:30 AM", place: "", note: "The traditional Poruwa ceremony", icon: "poruwa" },
+    { title: "Registration", time: "10:36 AM", place: "", note: "The signing of our marriage registration", icon: "pen" },
     { title: "Lunch", time: "12:30 PM", place: "", note: "Lunch and celebrations to follow", icon: "dinner" },
     { title: "Going Away", time: "3:45 PM", place: "", note: "Join us as we wave the couple off on their new journey", icon: "car" },
   ],

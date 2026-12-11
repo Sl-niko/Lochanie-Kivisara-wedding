@@ -380,6 +380,7 @@
     dinner: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     poruwa: '<path d="M3 21h18M5 21v-6h14v6"/><path d="M4 15h16M7 15V9M17 15V9"/><path d="M5 9l7-6 7 6z"/>',
     music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    pen: '<path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4"/><path d="M4 22h16"/>',
     car: '<path d="M3 16.5V13l2.2-4.6A2 2 0 0 1 7 7.3h10a2 2 0 0 1 1.8 1.1L21 13v3.5a1 1 0 0 1-1 1h-1"/><path d="M5 17.5H4a1 1 0 0 1-1-1"/><path d="M3.5 13h17"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M9.3 17.5h5.4"/><path d="M12 2.6c-.6-.9-2.2-.6-2.2.7 0 1.1 2.2 2.3 2.2 2.3s2.2-1.2 2.2-2.3c0-1.3-1.6-1.6-2.2-.7z"/>'
   };
   $("#eventList").innerHTML = (C.events || []).map(function (ev, i) {
