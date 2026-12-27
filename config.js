@@ -36,7 +36,7 @@ window.INVITE = {
   heroTop: "Together with our families",
   heroBottom: "Joyfully invite you to our wedding",
   inviteLine: "You are warmly invited to celebrate with us",
-  inviteLinePlural: "You both are warmly invited to celebrate with us", // used when the name has "&" or "and"
+  inviteLinePlural: "You are warmly invited to celebrate with us", // used when the name has "&" or "and"
   scratchTitle: "Scratch here",
   scratchLine: "to find our wedding date",
 
